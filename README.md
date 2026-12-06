@@ -9,7 +9,7 @@ face: anything public waits in an approval queue until you say yes to that
 exact item. No site means nothing on the web to log in to, scrape or break
 into. What is left to protect is written up honestly in [SECURITY.md](SECURITY.md).
 
-```
+```text
 you ⇄ Grok Bot ──stdio MCP / CLI──► your siteless service ──► outbox ──(you approve)──► X
                                      (SQLite + hash-chained audit log, no listener)
 DMs / mentions ──(you relay)──► inbox ─┘
@@ -20,7 +20,7 @@ DMs / mentions ──(you relay)──► inbox ─┘
 - **Use this template**: click *Use this template* on GitHub, or
 - **Ask your Grok Bot**: import the **Siteless Builder** template
   ([`grok-bot/template.json`](grok-bot/template.json)), or tell any Grok Bot:
-  "clone https://github.com/fitzyracing1/siteless and follow
+  "clone <https://github.com/fitzyracing1/siteless> and follow
   `grok-bot/siteless-builder-getting-started/SKILL.md` with me."
 
 ## Quickstart (3 commands)
@@ -79,7 +79,25 @@ Each is its own repo, generated from this template, with its own Grok Bot templa
 - Approval steps are only as strong as the assistant's rules and who can talk to it.
 - `node:sqlite` is still marked experimental in Node 22 and 24.
 
-The idea itself is published as prior art in this repository's
-[disclosure](https://github.com/fitzyracing1/siteless/pull/1).
+## Prior art
+
+This repository also records the siteless idea as prior art: a dated public
+commit on GitHub, plus a concept-hash and SHA-256 proof of the enabling
+disclosure.
+
+- **Author:** Joshua Almeida
+- **Date of disclosure:** 6 December 2026
+- **Enabling disclosure:** [`docs/IDEA.md`](docs/IDEA.md)
+- **How to verify:** [`docs/PROOF.md`](docs/PROOF.md) — run
+  `python3 scripts/verify_proof.py` (it must print `OK`)
+- **Related embodiment:** the siteless social network in
+  [fitzyracing1/universal-social](https://github.com/fitzyracing1/universal-social),
+  merged 6 December 2026
+
+The disclosure is a publication so that a skilled reader can build the
+system. It is not a claim that a siteless service cannot be attacked, and it
+is not permission to spam, commit fraud, handle other people's payment cards,
+or operate infrastructure without authorization. The backend template in this
+repository is a working implementation of that idea.
 
 MIT, Copyright (c) 2026 Joshua Almeida. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

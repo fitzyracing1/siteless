@@ -6,3 +6,12 @@ node_modules/
 .env
 .env.*
 .siteless/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.markdownlint-cli2-cache
+*.ots.bak
+.cache/

@@ -8,7 +8,7 @@ repo, runs `npm run setup`, and asks you one setup question at a time.
 
 Or tell any Grok Bot:
 
-> Clone https://github.com/fitzyracing1/siteless-shop to /workspace/siteless-shop,
+> Clone <https://github.com/fitzyracing1/siteless-shop> to /workspace/siteless-shop,
 > run `npm run setup`, then follow `grok-bot/siteless-shop-getting-started/SKILL.md` with me.
 
 By hand: `git clone`, `npm run setup`, and add the printed MCP config to any
