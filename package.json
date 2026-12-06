@@ -1,0 +1,19 @@
+{
+  "name": "siteless",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A backend template for services with no website: a Grok Bot is the only control surface (stdio MCP + CLI, no network port) and X is the public face through an approval queue.",
+  "license": "MIT",
+  "author": "Joshua Almeida",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "new": "node --disable-warning=ExperimentalWarning scripts/new.mjs",
+    "templates": "node templates/service/scripts/build-templates.mjs --dir grok-bot",
+    "templates:check": "node templates/service/scripts/build-templates.mjs --dir grok-bot --check",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.mjs\"",
+    "sync-core": "node scripts/sync-core.mjs"
+  }
+}

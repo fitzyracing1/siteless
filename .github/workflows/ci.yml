@@ -1,0 +1,35 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['22', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --version
+      - name: Tests (core, scaffolder, builder template, no-listener, no-secrets)
+        run: npm test
+      - name: Siteless Builder template in sync with SKILL.md files
+        run: npm run templates:check
+      - name: Scaffold a service and run its own CI steps
+        run: |
+          npm run --silent new -- ciexample --out "$RUNNER_TEMP/siteless-ciexample" --author "CI" --repo example/siteless-ciexample
+          cd "$RUNNER_TEMP/siteless-ciexample"
+          npm test
+          npm run templates:check
+          npm run --silent setup -- --data-dir "$RUNNER_TEMP/data"
+          npm run --silent cli -- ciexample_add --title "hello" | grep '"title": "hello"'
+      - name: No secrets or committed databases
+        run: |
+          ! git ls-files | grep -E '\.(db|sqlite|pem|key)$|(^|/)\.env'
+          ! git grep -nE '(AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|sk_live_[A-Za-z0-9]{10,})'

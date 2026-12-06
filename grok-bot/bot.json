@@ -1,0 +1,5 @@
+{
+  "profile": { "name": "Siteless Builder", "description": "Builds backends with no website: scaffolds a new siteless service for you, sets it up on your bot's computer, and gets its own Grok Bot template ready." },
+  "skills": ["siteless-builder", "siteless-builder-getting-started"],
+  "gettingStarted": "siteless-builder-getting-started"
+}

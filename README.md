@@ -1,39 +1,85 @@
 # siteless
 
-A defensive publication of this idea:
+**A backend template for services with no website.**
 
-**A service does not need a website.** An AI assistant bot is the only
-control surface. It talks to the service over a local stdio MCP server
-or CLI, with no listening network port. A public platform (for example
-X) is the only public face. Everything that goes public waits in an
-approval queue. Removing the site removes the web and server attack
-surface that a public control panel would have created.
+A siteless service has no web UI, no admin panel and no open port. Your
+**Grok Bot** is the only control surface: it drives the service through a
+stdio MCP server or a CLI on a computer you control. **X** is the only public
+face: anything public waits in an approval queue until you say yes to that
+exact item. No site means nothing on the web to log in to, scrape or break
+into. What is left to protect is written up honestly in [SECURITY.md](SECURITY.md).
 
-This repository records the idea as prior art, with a dated public
-commit on GitHub and a concept-hash plus SHA-256 proof of the
-enabling disclosure.
+```
+you ⇄ Grok Bot ──stdio MCP / CLI──► your siteless service ──► outbox ──(you approve)──► X
+                                     (SQLite + hash-chained audit log, no listener)
+DMs / mentions ──(you relay)──► inbox ─┘
+```
 
-- **Author:** Joshua Almeida
-- **Date of disclosure:** 6 December 2026
-- **License:** MIT (see `LICENSE`)
-- **Related embodiment:** the siteless social network in
-  [fitzyracing1/universal-social](https://github.com/fitzyracing1/universal-social),
-  merged 6 December 2026
+## Start
 
-The full enabling disclosure, interface sketches, and timestamp proof
-are published on a feature branch and its pull request. This `main`
-branch holds only this README and the MIT license.
+- **Use this template**: click *Use this template* on GitHub, or
+- **Ask your Grok Bot**: import the **Siteless Builder** template
+  ([`grok-bot/template.json`](grok-bot/template.json)), or tell any Grok Bot:
+  "clone https://github.com/fitzyracing1/siteless and follow
+  `grok-bot/siteless-builder-getting-started/SKILL.md` with me."
 
-## How to read the disclosure
+## Quickstart (3 commands)
 
-Open the pull requests tab, or check out the feature branch, and read
-`docs/IDEA.md`. Verify the proof with `scripts/verify_proof.py` as
-described in the pull request.
+```bash
+git clone https://github.com/fitzyracing1/siteless && cd siteless
+npm run new -- bookings --out ../siteless-bookings --repo you/siteless-bookings
+cd ../siteless-bookings && npm run setup
+```
 
-## Notice
+`npm run new` writes a standalone repo: its own `package.json`, tools in
+`src/service.mjs`, tests, CI, SECURITY.md, a Grok Bot operating skill and
+getting-started skill with a generated `template.json`, and the core vendored
+into `vendor/siteless-core/`. `npm run setup` checks Node 22.13+, creates
+`~/.siteless` (mode 0700), runs the tests and a real MCP handshake, and prints
+the MCP config for your Grok Bot. No npm dependencies, no keys, no port.
 
-This publication is made so that a skilled reader can build the
-system. It is not a product, and it is not a claim that a siteless
-service cannot be attacked. It is not permission to spam, commit
-fraud, handle other people's payment cards, or operate infrastructure
-without authorization.
+## Examples built on it
+
+Each is its own repo, generated from this template, with its own Grok Bot template.
+
+| Service | Repo | What it does |
+|---|---|---|
+| Status page with no page | [siteless-status](https://github.com/fitzyracing1/siteless-status) | Outbound health checks, incidents, outage/all-clear drafts for X |
+| Shop with no storefront | [siteless-shop](https://github.com/fitzyracing1/siteless-shop) | Catalog and orders by DM; payment only on your own checkout link; never touches cards |
+| Help desk with no site | [siteless-support](https://github.com/fitzyracing1/siteless-support) | Tickets from relayed DMs/mentions, triage, reply drafts, SLA tracking |
+| Server control with no panel | [siteless-ops](https://github.com/fitzyracing1/siteless-ops) | Per-host command allowlist over your own SSH config; changes need approval |
+| Social network with no site | [universal-social](https://github.com/fitzyracing1/universal-social) | Feed ranked by the open-source X algorithm; posts to X after approval |
+
+## What's in the kit
+
+| Path | What |
+|---|---|
+| [`packages/core/`](packages/core) | The core: stdio MCP server + CLI, command registry with JSON schemas, SQLite storage, hash-chained append-only action log, outbox (approval queue), pluggable publishers (X built in, dry-run by default), inbound adapter interface (X placeholder) and owner relay, card-number redaction |
+| [`templates/service/`](templates/service) | What `npm run new` copies: a working example service with tests, CI, setup, Grok Bot skills |
+| [`scripts/new.mjs`](scripts/new.mjs) | The scaffolder (`npm run new`) |
+| [`scripts/sync-core.mjs`](scripts/sync-core.mjs) | `npm run sync-core -- ../siteless-<name>` updates a service's vendored core |
+| [`grok-bot/`](grok-bot) | The Siteless Builder bot: operating skill, getting-started skill, `template.json` |
+| `test/` | Core tests, a scaffold test that generates a service in a temp dir and runs its tests, no-listener and no-secrets checks |
+
+## Safe by default
+
+| | Default | To change |
+|---|---|---|
+| Posts and replies | dry-run | `SITELESS_X_PUBLISH=live` + `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET` |
+| DMs | drafted, never sent by software | you send them, then `queue_mark_sent` |
+| Network | no listener, enforced by a test | not configurable |
+| Reading X mentions/DMs | not implemented (paid X API) | relay them with `inbox_relay`, or write an inbound adapter |
+
+## Honest limits
+
+- No daemons: anything periodic runs when your bot (or a Grok Bot routine) calls it.
+- Reading X needs a paid API plan, so inbound is relay-only out of the box.
+  Live X posting is tested against a fake X API only.
+- One owner's copy on one computer; installs don't sync.
+- Approval steps are only as strong as the assistant's rules and who can talk to it.
+- `node:sqlite` is still marked experimental in Node 22 and 24.
+
+The idea itself is published as prior art in this repository's
+[disclosure](https://github.com/fitzyracing1/siteless/pull/1).
+
+MIT, Copyright (c) 2026 Joshua Almeida. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

@@ -1,0 +1,5 @@
+{
+  "profile": { "name": "__TITLE__", "description": "__DESCRIPTION__" },
+  "skills": ["siteless-__NAME__", "siteless-__NAME__-getting-started"],
+  "gettingStarted": "siteless-__NAME__-getting-started"
+}
