@@ -13,7 +13,6 @@
     "new": "node --disable-warning=ExperimentalWarning scripts/new.mjs",
     "templates": "node templates/service/scripts/build-templates.mjs --dir grok-bot",
     "templates:check": "node templates/service/scripts/build-templates.mjs --dir grok-bot --check",
-    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.mjs\"",
-    "sync-core": "node scripts/sync-core.mjs"
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.mjs\""
   }
 }

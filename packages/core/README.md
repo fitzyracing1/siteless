@@ -1,9 +1,20 @@
-# @siteless/core
+# @fitzyracing/siteless-core
 
-The shared core every siteless service is built on. Node.js built-ins only.
+The shared core every siteless service is built on. Published as
+`@fitzyracing/siteless-core` on npm. Zero runtime dependencies; Node.js
+built-ins only (Node 22.13 or newer).
+
+```bash
+npm install @fitzyracing/siteless-core@0.1.0
+```
+
+```js
+import { buildRegistry, serve, queueDraft } from '@fitzyracing/siteless-core';
+```
+
 
 | File | What it is |
-|---|---|
+| --- | --- |
 | `db.mjs` | SQLite (`node:sqlite`) storage, settings, and the hash-chained, trigger-protected append-only action log |
 | `registry.mjs` | `buildRegistry(services, { publishers, inboundAdapters })`: one tool list from core + services; enforces `<service>_` prefixes; validates arguments against each tool's JSON schema |
 | `mcp.mjs` | stdio JSON-RPC 2.0 MCP server (`initialize`, `tools/list`, `tools/call`, `ping`). Never listens on a port |

@@ -4,18 +4,20 @@
 //   npm run new -- <name> [--out DIR] [--title "Title"] [--description "..."]
 //                         [--author "Name"] [--repo owner/repo] [--year 2026]
 //
-// The result is self-contained: its own package.json, tests, CI, Grok Bot
-// skills + template.json, and the core vendored into vendor/siteless-core/.
-// It never overwrites a non-empty directory and never touches the network.
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync, copyFileSync } from 'node:fs';
+// The result has its own package.json, tests, CI, and Grok Bot skills +
+// template.json. It depends on @fitzyracing/siteless-core (pinned). This
+// command does not touch the network: it symlinks the local packages/core
+// into the new repo so tests and README generation work immediately. Run
+// `npm install` in the service (or `npm run setup`) to fetch the published
+// package and write package-lock.json before you publish the service.
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync, symlinkSync, rmSync } from 'node:fs';
 import { join, dirname, resolve, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { createHash } from 'node:crypto';
 import { spawnSync, execFileSync } from 'node:child_process';
 
 const KIT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const TEMPLATE = join(KIT, 'templates', 'service');
-const CORE = join(KIT, 'packages', 'core', 'src');
+const CORE_PKG = join(KIT, 'packages', 'core');
 const RESERVED = new Set(['siteless', 'inbox', 'queue', 'core', 'test']);
 
 function gitUser() {
@@ -32,21 +34,14 @@ export function parseNewArgs(argv) {
   return o;
 }
 
-export function coreFingerprint(dir = CORE) {
-  const h = createHash('sha256');
-  for (const f of readdirSync(dir).filter((x) => x.endsWith('.mjs')).sort()) h.update(f).update('\0').update(readFileSync(join(dir, f))).update('\0');
-  return h.digest('hex');
-}
-
-/** Copy packages/core/src into <serviceDir>/vendor/siteless-core and stamp CORE_VERSION.json. */
-export function vendorCore(serviceDir) {
-  const vendor = join(serviceDir, 'vendor', 'siteless-core');
-  mkdirSync(vendor, { recursive: true });
-  const files = [];
-  for (const f of readdirSync(CORE)) { copyFileSync(join(CORE, f), join(vendor, f)); files.push(`vendor/siteless-core/${f}`); }
-  const coreVersion = readFileSync(join(KIT, 'packages', 'core', 'VERSION'), 'utf8').trim();
-  writeFileSync(join(vendor, 'CORE_VERSION.json'), JSON.stringify({ source: 'https://github.com/fitzyracing1/siteless', path: 'packages/core/src', version: coreVersion, sha256: coreFingerprint(CORE) }, null, 2) + '\n');
-  return files;
+/** Point <serviceDir>/node_modules/@fitzyracing/siteless-core at this kit's packages/core. */
+export function linkLocalCore(serviceDir) {
+  const destDir = join(serviceDir, 'node_modules', '@fitzyracing');
+  mkdirSync(destDir, { recursive: true });
+  const dest = join(destDir, 'siteless-core');
+  rmSync(dest, { recursive: true, force: true });
+  symlinkSync(CORE_PKG, dest);
+  return dest;
 }
 
 function walk(dir, out = []) {
@@ -82,14 +77,14 @@ export async function scaffold(opts) {
     writeFileSync(dst, sub(readFileSync(src, 'utf8')), { mode: statSync(src).mode });
     written.push(rel);
   }
-  written.push(...vendorCore(out));
+  linkLocalCore(out);
 
   // README tool table from the generated service itself.
   const { createApp } = await import(pathToFileURL(join(out, 'src', 'app.mjs')).href + `?t=${Date.now()}`);
   const { registry } = createApp();
   const rows = registry.COMMANDS.map((c) => `| \`${c.name}\` | ${c.description.split(/\.\s(?=[A-Z])/)[0].replace(/\|/g, '/')} |`);
   const readme = join(out, 'README.md');
-  writeFileSync(readme, readFileSync(readme, 'utf8').replace('__TOOLS__', ['| Tool | What it does |', '|---|---|', ...rows].join('\n')));
+  writeFileSync(readme, readFileSync(readme, 'utf8').replace('__TOOLS__', ['| Tool | What it does |', '| --- | --- |', ...rows].join('\n')));
 
   const r = spawnSync(process.execPath, ['scripts/build-templates.mjs'], { cwd: out, encoding: 'utf8' });
   if (r.status !== 0) throw new Error(`building template.json failed: ${r.stderr}`);
@@ -98,6 +93,6 @@ export async function scaffold(opts) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   scaffold(parseNewArgs(process.argv.slice(2))).then((r) => {
-    console.log(`✔ created ${r.title} in ${r.out} (${r.files} files)\n\nNext:\n  cd ${r.out}\n  npm test\n  npm run setup\n\nThen edit src/service.mjs (your tools), grok-bot/*/SKILL.md (how your bot runs it), and run npm run templates.`);
+    console.log(`✔ created ${r.title} in ${r.out} (${r.files} files)\n\nNext:\n  cd ${r.out}\n  npm install          # fetches @fitzyracing/siteless-core and writes package-lock.json\n  npm test\n  npm run setup\n\nThen edit src/service.mjs (your tools), grok-bot/*/SKILL.md (how your bot runs it), and run npm run templates.`);
   }).catch((e) => { console.error(`new failed: ${e.message}`); process.exit(1); });
 }
