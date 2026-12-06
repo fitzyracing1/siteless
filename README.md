@@ -43,7 +43,7 @@ the MCP config for your Grok Bot. No npm dependencies, no keys, no port.
 Each is its own repo, generated from this template, with its own Grok Bot template.
 
 | Service | Repo | What it does |
-|---|---|---|
+| --- | --- | --- |
 | Status page with no page | [siteless-status](https://github.com/fitzyracing1/siteless-status) | Outbound health checks, incidents, outage/all-clear drafts for X |
 | Shop with no storefront | [siteless-shop](https://github.com/fitzyracing1/siteless-shop) | Catalog and orders by DM; payment only on your own checkout link; never touches cards |
 | Help desk with no site | [siteless-support](https://github.com/fitzyracing1/siteless-support) | Tickets from relayed DMs/mentions, triage, reply drafts, SLA tracking |
@@ -63,8 +63,8 @@ Each is its own repo, generated from this template, with its own Grok Bot templa
 
 ## Safe by default
 
-| | Default | To change |
-|---|---|---|
+|  | Default | To change |
+| --- | --- | --- |
 | Posts and replies | dry-run | `SITELESS_X_PUBLISH=live` + `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET` |
 | DMs | drafted, never sent by software | you send them, then `queue_mark_sent` |
 | Network | no listener, enforced by a test | not configurable |
