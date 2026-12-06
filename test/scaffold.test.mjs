@@ -32,7 +32,7 @@ test('npm run new generates a standalone service whose own tests, template check
 
   const t = node(['--test', 'test/*.test.mjs'], out);
   assert.equal(t.status, 0, t.stdout.slice(-2000));
-  assert.match(t.stdout, /ℹ fail 0/);
+  assert.match(t.stdout, /^[ℹ#] fail 0$/m); // spec reporter on Node 24, TAP on Node 22
   assert.equal(node(['scripts/build-templates.mjs', '--check'], out).status, 0);
   const s = node(['scripts/setup.mjs', '--data-dir', join(root, 'data'), '--skip-tests'], out);
   assert.equal(s.status, 0, s.stderr);
