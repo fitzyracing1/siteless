@@ -33,10 +33,14 @@ cd ../siteless-bookings && npm run setup
 
 `npm run new` writes a standalone repo: its own `package.json`, tools in
 `src/service.mjs`, tests, CI, SECURITY.md, a Grok Bot operating skill and
-getting-started skill with a generated `template.json`, and the core vendored
-into `vendor/siteless-core/`. `npm run setup` checks Node 22.13+, creates
-`~/.siteless` (mode 0700), runs the tests and a real MCP handshake, and prints
-the MCP config for your Grok Bot. No npm dependencies, no keys, no port.
+getting-started skill with a generated `template.json`, and a pinned
+dependency on `@fitzyracing/siteless-core`. The scaffolder itself does not
+touch the network: it links this kit's `packages/core` so you can test at
+once. In the new repo, `npm install` fetches the published package and writes
+`package-lock.json`. `npm run setup` installs the core if needed, checks Node
+22.13+, creates `~/.siteless` (mode 0700), runs the tests and a real MCP
+handshake, and prints the MCP config for your Grok Bot. No keys, no port. The
+kit itself has no npm dependencies; generated services have this one.
 
 ## Examples built on it
 
@@ -54,10 +58,9 @@ Each is its own repo, generated from this template, with its own Grok Bot templa
 
 | Path | What |
 | --- | --- |
-| [`packages/core/`](packages/core) | The core: stdio MCP server + CLI, command registry with JSON schemas, SQLite storage, hash-chained append-only action log, outbox (approval queue), pluggable publishers (X built in, dry-run by default), inbound adapter interface (X placeholder) and owner relay, card-number redaction |
-| [`templates/service/`](templates/service) | What `npm run new` copies: a working example service with tests, CI, setup, Grok Bot skills |
+| [`packages/core/`](packages/core) | The core, published as [`@fitzyracing/siteless-core`](https://www.npmjs.com/package/@fitzyracing/siteless-core): stdio MCP server + CLI, command registry with JSON schemas, SQLite storage, hash-chained append-only action log, outbox (approval queue), pluggable publishers (X built in, dry-run by default), inbound adapter interface (X placeholder) and owner relay, card-number redaction |
+| [`templates/service/`](templates/service) | What `npm run new` copies: a working example service with tests, CI, setup, Grok Bot skills, depending on `@fitzyracing/siteless-core@0.1.0` |
 | [`scripts/new.mjs`](scripts/new.mjs) | The scaffolder (`npm run new`) |
-| [`scripts/sync-core.mjs`](scripts/sync-core.mjs) | `npm run sync-core -- ../siteless-<name>` updates a service's vendored core |
 | [`grok-bot/`](grok-bot) | The Siteless Builder bot: operating skill, getting-started skill, `template.json` |
 | `test/` | Core tests, a scaffold test that generates a service in a temp dir and runs its tests, no-listener and no-secrets checks |
 

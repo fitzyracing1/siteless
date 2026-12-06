@@ -4,7 +4,7 @@
 // as an MCP tool (bin/mcp.mjs) and a CLI command (bin/cli.mjs). Anything
 // public goes through queueDraft() into the outbox and waits for the owner's
 // queue_approve. Replace these example "items" with your own domain.
-import { logAction, plain, plainAll, str, num, obj, enumOf, queueDraft, owner, clip, redactCards } from '../vendor/siteless-core/index.mjs';
+import { logAction, plain, plainAll, str, num, obj, enumOf, queueDraft, owner, clip, redactCards } from '@fitzyracing/siteless-core';
 
 const schema = `
 CREATE TABLE IF NOT EXISTS __NAME___items (

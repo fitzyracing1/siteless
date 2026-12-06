@@ -1,0 +1,32 @@
+{
+  "name": "@fitzyracing/siteless-core",
+  "version": "0.1.0",
+  "description": "Shared core for siteless services: stdio MCP server, CLI, SQLite storage, a hash-chained audit log, and an approval queue. No network listener.",
+  "license": "MIT",
+  "author": "Joshua Almeida",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fitzyracing1/siteless.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/fitzyracing1/siteless/tree/main/packages/core",
+  "bugs": {
+    "url": "https://github.com/fitzyracing1/siteless/issues"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

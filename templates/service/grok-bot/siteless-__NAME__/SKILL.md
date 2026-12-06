@@ -9,7 +9,7 @@ description: >-
 __DESCRIPTION__ It has no website: you are the only control surface, and anything public goes out only after the owner approves it.
 
 ## Where it lives
-- Checkout: `/workspace/siteless-__NAME__` (clone it if missing: `git clone https://github.com/__REPO__ /workspace/siteless-__NAME__`). Needs Node 22.13 or newer; no npm dependencies.
+- Checkout: `/workspace/siteless-__NAME__` (clone it if missing: `git clone https://github.com/__REPO__ /workspace/siteless-__NAME__`). Needs Node 22.13 or newer. One npm dependency: `@fitzyracing/siteless-core@0.1.0` (installed by `npm ci` or `npm run setup`).
 - Data: `~/.siteless/__NAME__.db` (or `SITELESS_DATA_DIR`), with an append-only, hash-chained action log.
 - Run a command: `cd /workspace/siteless-__NAME__ && npm run --silent cli -- <command> --arg value`. Output is JSON.
 - `npm run setup` prints the stdio MCP config if your host can add a local MCP server. The tools match the CLI commands.

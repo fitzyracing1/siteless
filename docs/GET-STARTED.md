@@ -18,11 +18,13 @@ MCP host that supports local stdio servers.
 
 1. Click **Use this template** on GitHub (or clone this repo).
 2. `npm run new -- <name> --out ../siteless-<name> --title "..." --description "..." --repo you/siteless-<name>`
-3. Edit `src/service.mjs` (your tools), `test/service.test.mjs`, and the two
-   `grok-bot/*/SKILL.md` files. Run `npm run templates`, `npm test`,
+3. In the new folder, run `npm install` to fetch
+   `@fitzyracing/siteless-core@0.1.0` and write `package-lock.json`. Commit the
+   lockfile. Then edit `src/service.mjs` (your tools), `test/service.test.mjs`,
+   and the two `grok-bot/*/SKILL.md` files. Run `npm run templates`, `npm test`,
    `npm run setup`.
-4. Push it to its own repo. CI runs the tests, the template check, setup
-   twice and the secrets scan.
+4. Push it to its own repo. CI runs `npm ci`, the tests, the template check,
+   setup twice and the secrets scan.
 5. Stage a Grok Bot template from `grok-bot/template.json`: create a bot, add
    the two skills, set the getting-started skill. No memories, routines or
    plugins are included, so nothing personal ships.
