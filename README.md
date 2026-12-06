@@ -53,7 +53,7 @@ Each is its own repo, generated from this template, with its own Grok Bot templa
 ## What's in the kit
 
 | Path | What |
-|---|---|
+| --- | --- |
 | [`packages/core/`](packages/core) | The core: stdio MCP server + CLI, command registry with JSON schemas, SQLite storage, hash-chained append-only action log, outbox (approval queue), pluggable publishers (X built in, dry-run by default), inbound adapter interface (X placeholder) and owner relay, card-number redaction |
 | [`templates/service/`](templates/service) | What `npm run new` copies: a working example service with tests, CI, setup, Grok Bot skills |
 | [`scripts/new.mjs`](scripts/new.mjs) | The scaffolder (`npm run new`) |
@@ -63,7 +63,7 @@ Each is its own repo, generated from this template, with its own Grok Bot templa
 
 ## Safe by default
 
-|  | Default | To change |
+| | Default | To change |
 | --- | --- | --- |
 | Posts and replies | dry-run | `SITELESS_X_PUBLISH=live` + `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET` |
 | DMs | drafted, never sent by software | you send them, then `queue_mark_sent` |
