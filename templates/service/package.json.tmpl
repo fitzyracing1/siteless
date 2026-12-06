@@ -1,0 +1,19 @@
+{
+  "name": "siteless-__NAME__",
+  "version": "0.1.0",
+  "private": true,
+  "description": "__DESCRIPTION__",
+  "license": "MIT",
+  "author": "__AUTHOR__",
+  "type": "module",
+  "bin": { "siteless-__NAME__": "bin/cli.mjs", "siteless-__NAME__-mcp": "bin/mcp.mjs" },
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning bin/mcp.mjs",
+    "cli": "node --disable-warning=ExperimentalWarning bin/cli.mjs",
+    "setup": "node --disable-warning=ExperimentalWarning scripts/setup.mjs",
+    "templates": "node scripts/build-templates.mjs",
+    "templates:check": "node scripts/build-templates.mjs --check",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.mjs\""
+  }
+}

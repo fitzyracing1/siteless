@@ -1,3 +1,11 @@
+node_modules/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+.env
+.env.*
+.siteless/
 .venv/
 __pycache__/
 *.py[cod]
